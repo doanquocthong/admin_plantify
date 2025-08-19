@@ -1,0 +1,13 @@
+body {
+  background: linear-gradient(135deg, #157347 0%, #1cb46d 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-card h2 {
+  font-weight: bold;
+  color: #333;
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel - Plantify</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>Plantify Admin</title>
+  <link rel="icon" type="image/svg" href="/images/logo_plantify.svg">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <img class="logo" src="/images/logo_plantify.svg" alt="Plantify Logo">
+  <ul>
+    <li class="active" onclick="showSection('users', this)">👤 Quản lý Người dùng</li>
+    <li onclick="showSection('plants', this)">🌿 Quản lý Cây trồng</li>
+    <li onclick="showSection('diseases', this)">🦠 Quản lý Bệnh cây</li>
+  </ul>
+</div>
+
+<!-- Main content -->
+<div class="main">
+  <!-- Quản lý người dùng -->
+    <section id="users" class="active mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>👤 Quản lý Người dùng</h2>
+        <button class="btn btn-success btn-sm">+ Thêm người dùng</button>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover align-middle shadow-sm rounded">
+        <thead class="table-success">
+            <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Email</th>
+            <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody id="userTable">
+            <!-- JS render -->
+        </tbody>
+        </table>
+    </div>
+    </section>
+
+    <!-- Quản lý cây trồng -->
+    <section id="plants" class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>🌿 Quản lý Cây trồng</h2>
+        <button class="btn btn-success btn-sm" onclick="addPlant()">+ Thêm cây</button>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover align-middle shadow-sm rounded">
+        <thead class="table-success">
+            <tr>
+            <th>ID</th>
+            <th>Tên cây</th>
+            <th>Thuộc tính</th>
+            <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody id="plantTable">
+            <!-- JS render -->
+        </tbody>
+        </table>
+    </div>
+    </section>
+
+    <!-- Quản lý bệnh cây -->
+    <section id="diseases" class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>🦠 Quản lý Bệnh cây</h2>
+        <button class="btn btn-success btn-sm" onclick="addDisease()">+ Thêm bệnh</button>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover align-middle shadow-sm rounded">
+        <thead class="table-success">
+            <tr>
+            <th>ID</th>
+            <th>Tên bệnh</th>
+            <th>Mức độ</th>
+            <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody id="diseaseTable">
+            <!-- JS render -->
+        </tbody>
+        </table>
+    </div>
+    </section>
+</div>
+<script>
+  // Nếu chưa có token thì quay về login.html
+  if (!localStorage.getItem("token")) {
+    window.location.href = "login/login.html";
+  }
+</script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
