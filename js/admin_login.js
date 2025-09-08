@@ -1,3 +1,4 @@
+// Lấy API URL từ config.js
 document.getElementById("loginForm").addEventListener("submit", async function (e) {
   e.preventDefault();
 
@@ -9,15 +10,16 @@ document.getElementById("loginForm").addEventListener("submit", async function (
   // Disable nút và đổi text
   submitBtn.disabled = true;
   submitBtn.textContent = "Đang đăng nhập...";
+  const apiUrl = window.APP_CONFIG.API_URL;
 
   try {
-    const response = await fetch("https://6a213a882f54.ngrok-free.app/auth/login", {
+    const response = await fetch(`${apiUrl}/auth/login`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "ngrok-skip-browser-warning": "true" },
       body: JSON.stringify({ email, password })
     });
 
-    if (!response.ok) throw new Error("Đăng nhập thất bại");
+    if (!response.ok) throw new Error("Đăng nhập thất bại, lỗi máy chủ");
 
     const data = await response.json();
     console.log("✅ Login success:", data);
@@ -25,6 +27,7 @@ document.getElementById("loginForm").addEventListener("submit", async function (
     messageDiv.innerHTML = `<span class="text-success">Đăng nhập thành công!</span>`;
 
     // 👉 Lưu token & user vào localStorage
+    // if (data.access_token && data.role == "ADMIN") {
     if (data.access_token) {
       localStorage.setItem("admin_token", data.access_token);
       localStorage.setItem("user", data.user);
